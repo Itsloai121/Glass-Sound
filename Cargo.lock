@@ -164,7 +164,7 @@ dependencies = [
 
 [[package]]
 name = "glass-sound-app"
-version = "2.0.1"
+version = "2.0.2"
 dependencies = [
  "glass-sound-core",
  "glass-sound-web",
@@ -176,11 +176,11 @@ dependencies = [
 
 [[package]]
 name = "glass-sound-core"
-version = "2.0.1"
+version = "2.0.2"
 
 [[package]]
 name = "glass-sound-page"
-version = "2.0.1"
+version = "2.0.2"
 dependencies = [
  "glass-sound-core",
  "glass-sound-web",
@@ -192,7 +192,7 @@ dependencies = [
 
 [[package]]
 name = "glass-sound-web"
-version = "2.0.1"
+version = "2.0.2"
 dependencies = [
  "glass-sound-core",
  "js-sys",
@@ -594,7 +594,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "2.0.1"
+version = "2.0.2"
 dependencies = [
  "wasm-bindgen-cli-support",
  "zip",
