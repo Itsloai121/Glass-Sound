@@ -160,6 +160,10 @@ pub fn tab_changed(tab: i32, change: &JsValue) {
     if text(change, "status") == "loading" && flag(change, "url") {
         forget(tab); // another page: it reports again when it plays
     }
+    // back on a normal site: the toolbar button opens the bubble's window again
+    if ["http:", "https:", "file:"].iter().any(|s| text(change, "url").starts_with(s)) {
+        ignore(chrome::set_popup(&make(&[("tabId", tab.into()), ("popup", "".into())])));
+    }
 }
 pub fn tab_closed(tab: i32) {
     forget(tab);
@@ -186,7 +190,14 @@ pub async fn toolbar_clicked(tab: &JsValue) {
     if wait(chrome::run_file(tab.id, None, false, PAGE_SCRIPT)).await.is_ok() && toggle().await {
         return;
     }
-    // the browser's own pages and the web store can't show the bubble: a small window instead
+    // the browser's own pages and the web store can't show the bubble: the panel drops down from
+    // the toolbar button (the browser opens and closes it by itself on the next clicks)
+    let popup = make(&[("tabId", tab.id.into()), ("popup", "panel.html?drop".into())]);
+    let here = make(&[("windowId", tab.window.into())]);
+    if wait(chrome::set_popup(&popup)).await.is_ok() && wait(chrome::open_popup(&here)).await.is_ok() {
+        return;
+    }
+    // older versions can't open it by themselves: a small window instead
     ignore(chrome::open_window(&make(&[
         ("url", chrome::url("panel.html").into()),
         ("type", "popup".into()),

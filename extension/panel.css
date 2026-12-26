@@ -289,6 +289,11 @@ h1 { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
 /* ---------- floating window mode (inside the bubble's window on a website) ---------- */
 .close { display: none; }
 .foot { display: none; }
+/* dropped down from the toolbar button: the browser shows at most 600 pixels of height */
+html.drop body { width: 400px; min-height: 380px; }
+html.drop .empty { padding: 40px 28px; }
+html.drop .thumb { aspect-ratio: 5 / 2; } /* so a whole card fits */
+html.drop #list { padding-bottom: 8px; }
 html.embed, html.embed body { min-width: 0; min-height: 0; }
 /* while the floating window is hidden, freeze every animation so it costs nothing */
 html.paused *, html.paused *::before, html.paused *::after { animation-play-state: paused !important; }

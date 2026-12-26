@@ -46,6 +46,11 @@ extern "C" {
     #[wasm_bindgen(js_namespace = ["chrome", "action"], js_name = setBadgeTextColor, catch)]
     pub fn badge_text_color(details: &JsValue) -> Result<Promise, JsValue>;
 
+    #[wasm_bindgen(js_namespace = ["chrome", "action"], js_name = setPopup, catch)]
+    pub fn set_popup(details: &JsValue) -> Result<Promise, JsValue>;
+    #[wasm_bindgen(js_namespace = ["chrome", "action"], js_name = openPopup, catch)]
+    pub fn open_popup(options: &JsValue) -> Result<Promise, JsValue>;
+
     /// The line between the panel and the background.
     #[derive(Clone, PartialEq)]
     pub type Port;

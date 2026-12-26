@@ -34,6 +34,8 @@ struct Panel {
     site_toggle: HtmlElement,
     /// Inside the floating window on a page (not in a window of its own).
     embedded: bool,
+    /// Dropped down from the toolbar button.
+    dropped: bool,
     /// Nobody can see it now.
     resting: Cell<bool>,
     draw: Alarm,
@@ -61,7 +63,8 @@ fn set_class(e: &Element, name: &str, on: bool) {
 }
 
 pub fn start() {
-    let embedded = window().location().search().is_ok_and(|s| s.contains("embed"));
+    let opened_as = |what: &str| window().location().search().is_ok_and(|s| s.contains(what));
+    let (embedded, dropped) = (opened_as("embed"), opened_as("drop"));
     // it lives as long as the page does
     let p: &'static Panel = Box::leak(Box::new(Panel {
         items: RefCell::default(),
@@ -71,6 +74,7 @@ pub fn start() {
         mute_all: element("muteAll"),
         site_toggle: element("siteToggle"),
         embedded,
+        dropped,
         resting: Cell::new(embedded), // the floating window starts hidden
         draw: Alarm::on_frame(|_| panel().render()),
         tick: Alarm::new(|| panel().move_bars()),
@@ -78,6 +82,7 @@ pub fn start() {
     PANEL.set(Some(p));
     let page = document().document_element().expect("a page");
     set_class(&page, "embed", embedded);
+    set_class(&page, "drop", dropped);
     set_class(&page, "paused", embedded);
     p.listen();
     if chrome::is_here() {
@@ -138,6 +143,9 @@ impl Panel {
         if is("thumb") || is("goto") {
             go_to(&item.tab);
             self.tell_page("close");
+            if self.dropped {
+                let _ = window().close();
+            }
         } else if is("mute") {
             item.set_muted(!item.muted());
             self.draw.next_frame();
