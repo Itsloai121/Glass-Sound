@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Sound</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <header class="top glass">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <h1>Glass Sound</h1>
+        <p id="summary">Nothing playing</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="pauseAll" class="chip" title="Pause everything">Pause all</button>
+      <button id="muteAll" class="chip" title="Mute every tab">Mute all</button>
+      <button id="closeBtn" class="icon-btn close" title="Close (Esc)" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="list"></main>
+
+  <section id="empty" class="empty">
+    <div class="pulse">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3.5v11.3a3.2 3.2 0 1 1-2-2.97V7.6l-8 1.8v7.4a3.2 3.2 0 1 1-2-2.97V6.2a1 1 0 0 1 .78-.98l10-2.25A1 1 0 0 1 19 3.5z"/></svg>
+    </div>
+    <h2>Nothing playing</h2>
+    <p>Play a video, song or podcast on any tab and it shows up here.</p>
+  </section>
+
+  <footer class="foot"><button id="siteToggle" class="link"></button></footer>
+
+  <template id="cardTpl">
+    <article class="card no-art">
+      <img class="ambient" alt="">
+      <div class="ring"></div>
+      <button class="thumb" title="Go to tab">
+        <img class="art" alt="">
+        <div class="art-fallback"><img class="fav-big" alt=""></div>
+        <div class="shade"></div>
+        <div class="eq"><i></i><i></i><i></i><i></i></div>
+        <span class="badge"></span>
+      </button>
+      <div class="info">
+        <div class="site">
+          <img class="fav" alt="">
+          <span class="host"></span>
+          <button class="icon-btn sm goto" title="Go to tab"></button>
+        </div>
+        <h2 class="title"></h2>
+        <p class="artist"></p>
+      </div>
+      <div class="seek">
+        <input class="range seekbar" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek">
+        <div class="times"><span class="cur">0:00</span><span class="dur">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="icon-btn prev" title="Previous"></button>
+        <button class="icon-btn back" title="Back 10 seconds"></button>
+        <button class="play" title="Play / pause"></button>
+        <button class="icon-btn fwd" title="Forward 10 seconds"></button>
+        <button class="icon-btn next" title="Next"></button>
+      </div>
+      <div class="volume">
+        <button class="icon-btn mute" title="Mute tab"></button>
+        <input class="range volbar" type="range" min="0" max="100" step="1" value="100" aria-label="Volume">
+        <span class="volpct">100</span>
+        <span class="vol-note">Tab sound</span>
+        <button class="icon-btn loop" title="Loop: off" aria-label="Loop" aria-pressed="false"></button>
+        <button class="icon-btn pip hidden" title="Picture in picture" aria-label="Picture in picture" aria-pressed="false"></button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

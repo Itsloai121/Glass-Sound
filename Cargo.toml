@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/web", "crates/page", "crates/app", "xtask"]
+default-members = ["crates/core", "xtask"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+
+[workspace.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "AddEventListenerOptions", "AnimationEvent", "CanvasRenderingContext2d", "CssStyleDeclaration", "CustomEvent",
+  "CustomEventInit", "Document", "DocumentFragment", "DomRect", "DomTokenList", "Element", "Event", "EventTarget",
+  "HtmlButtonElement", "HtmlCanvasElement", "HtmlElement", "HtmlIFrameElement", "HtmlImageElement", "HtmlInputElement",
+  "HtmlMediaElement", "HtmlTemplateElement", "HtmlVideoElement", "KeyboardEvent", "Location", "MediaQueryList",
+  "MessageEvent", "Navigator", "Node", "NodeList", "PageTransitionEvent", "Path2d", "Performance", "PointerEvent",
+  "ShadowRoot", "ShadowRootInit", "ShadowRootMode", "Url", "UrlSearchParams", "Window",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
